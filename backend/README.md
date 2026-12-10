@@ -1,6 +1,6 @@
 # Backend
 
-Database schema and data-processing script for the Dean of Students Impact Dashboard. The backend stores dashboard data in MySQL and turns it into the JSON file the frontend displays.
+Database schema and data processing script for the Dean of Students Impact Dashboard. The backend stores dashboard data in MySQL and turns it into the JSON file the frontend displays.
 
 **Status:** completed.
 
@@ -8,7 +8,7 @@ Database schema and data-processing script for the Dean of Students Impact Dashb
 
 | File | Purpose |
 |---|---|
-| `databaseSample.sql` | Current database schema (MySQL Workbench export, Nov 11) |
+| `databaseSample.sql` | Current database schema |
 | `databaseSample.mwb` | MySQL Workbench model for the schema; open it in Workbench to view or edit the diagram |
 | `linker.py` | Reads the database and builds the dashboard JSON (`data/SQL-data.json`) |
 | `databaseSample_old.sql` | Earlier schema draft, kept for reference |
@@ -18,7 +18,7 @@ The two SQL files in the repository root are older drafts. Use only `backend/dat
 
 ## Requirements
 
-- MySQL 8.0 or later. The schema uses `VISIBLE` index syntax, which MariaDB does not support.
+- MySQL 8.0 or later.
 - Python 3
 - `mysql-connector-python`
 
@@ -40,7 +40,7 @@ The script connects to the `dashboardData` database, builds one block of data pe
 
 | Table | Purpose |
 |---|---|
-| `units` | Offices in the Dean of Students portfolio. Names are unique (up to 20 characters). Should be changed rarely and only by administrators. |
+| `units` | Offices in the Dean of Students portfolio. Names are unique. Should be changed rarely and only by administrators. |
 | `form_info` | One row per uploaded dataset: the unit, the upload date (set from the database date), and the number of responses. |
 | `data_points` | The answers for each form, stored as `key` and `value` pairs. Each key is unique within a form. |
 | `students` | UMBC IDs, stored only to record uniqueness. Nothing else should be done with them, and they should never be shown to users. |
@@ -51,7 +51,7 @@ The SRS describes a larger data model with users, roles, questions, responses, a
 
 ## Output format
 
-`linker.py` writes a JSON file shaped like the sample data used by the frontend prototype. Its top-level keys are:
+`linker.py` writes a JSON file shaped like the sample data used by the frontend prototype. Its top level keys are:
 
 | Key | Contents |
 |---|---|
